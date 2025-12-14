@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Portal - Single Page App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <img src="image0.gif" alt="HU Logo" class="logo">
+                <div class="university-name">Hurghada University <br> جامعة الغردقة</div>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li data-view="dashboard" class="active"><a onclick="showView('dashboard')">Dashboard</a></li>
+                    <li data-view="courses"><a onclick="showView('courses')">My Courses</a></li>
+                    <li data-view="sessions"><a onclick="showView('sessions')">Sessions</a></li>
+                    <li data-view="attendance"><a onclick="showView('attendance')">Attendance</a></li>
+                    <li data-view="profile"><a onclick="showView('profile')">My Profile</a></li>
+                    <li class="logout"><a href="#logout">Log Out</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="university-info-header">
+                    <img src="image0.gif" alt="HU Logo" class="logo"
+                        style="width: 70px; height: 70px; margin-right: 10px;">
+                    <span style="color: white; font-weight: bold;">جامعة الغردقة</span>
+                </div>
+                <h1>مهارات</h1>
+            </header>
+
+            <section class="page-content">
+
+                <div id="dashboard" class="page-view active">
+                    <h2>Instructor Dashboard</h2>
+                    <div class="quick-summary">
+                        <div class="summary-card">
+                            <h3>Active Courses</h3>
+                            <p class="count">3</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Upcoming Sessions</h3>
+                            <p class="count">2</p>
+                        </div>
+                    </div>
+                    <div class="today-sessions">
+                        <h2>Today's sessions</h2>
+                        <div class="session-item">
+                            <div class="session-info">
+                                <h3>Introduction to Programming using Python</h3>
+                                <p>Session 4: 4:00 pm | Location: room 46</p>
+                            </div>
+                            <button class="btn-details" onclick="viewSessionAttendance('Python', 'Session 4')">View
+                                Details</button>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-info">
+                                <h3>Data Analysis for Beginners</h3>
+                                <p>Session 4: 2:00 pm | Location: room 46</p>
+                            </div>
+                            <button class="btn-details"
+                                onclick="viewSessionAttendance('Data Analysis', 'Session 4')">View Details</button>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-info">
+                                <h3>Databases</h3>
+                                <p>Session 1: 8:00 pm | Location: room 32</p>
+                            </div>
+                            <button class="btn-details" onclick="viewSessionAttendance('Databases', 'Session 1')">View
+                                Details</button>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-info">
+                                <h3>C#</h3>
+                                <p>Session 3: 9:30 am | Location: room 46</p>
+                            </div>
+                            <button class="btn-details" onclick="viewSessionAttendance('C#', 'Session 3')">View
+                                Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="courses" class="page-view">
+                    <h2>My Courses</h2>
+                    <div class="filter-bar">
+                        <input type="text" placeholder="Course Name" class="search-input">
+                        <select>
+                            <option>All Statuses</option>
+                        </select>
+                        <select>
+                            <option>All Fields</option>
+                        </select>
+                        <input type="date">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-info">
+                            <h3>Databases</h3>
+                            <p>Status: <span class="badge active">Active</span> | Sessions: 12 | Start Date: 16 / 12 /
+                                2025 | Location: room 32</p>
+                        </div>
+                        <button class="btn-details"
+                            onclick="showCourseDetails('Databases', 12, '16 / 12 / 2025', 'room 32', 32, 4)">View
+                            Details</button>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-info">
+                            <h3>Introduction to Programming using Python</h3>
+                            <p>Status: <span class="badge coming-soon">Coming Soon</span> | Sessions: 8 | Start Date: 16
+                                / 1 / 2026 | Location: room 46</p>
+                        </div>
+                        <button class="btn-details"
+                            onclick="showCourseDetails('Python', 8, '16 / 1 / 2026', 'room 46', 20, 0)">View
+                            Details</button>
+                    </div>
+                </div>
+
+                <div id="course-details" class="page-view">
+                    <div class="header-with-back">
+                        <button class="btn-back" onclick="showView('courses')">← return to courses</button>
+                    </div>
+
+                    <h2 id="course-details-title"></h2>
+                    <div class="course-stats" id="course-stats-info">
+                    </div>
+
+                    <div class="tabs-container">
+                        <div class="tab-header">
+                            <button class="tab-button active"
+                                onclick="changeTab('course-details', 'sessions-tab')">Sessions</button>
+                            <button class="tab-button"
+                                onclick="changeTab('course-details', 'materials-tab')">Materials</button>
+                        </div>
+
+                        <div id="sessions-tab" class="tab-content active">
+                            <div class="completed-info">Completed Sessions: 4 / 12</div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Location</th>
+                                        <th>Attendance Status</th>
+                                        <th>Attendance Rate</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Introduction</td>
+                                        <td><span class="status-badge finished">Finished</span></td>
+                                        <td>16/12/2025</td>
+                                        <td>8:00 pm</td>
+                                        <td>room 32</td>
+                                        <td><span class="status-badge finished">Finished</span></td>
+                                        <td>95%</td>
+                                        <td><button class="btn-action edit"
+                                                onclick="openModal('add-session-modal', true)">Edit</button> <button
+                                                class="btn-action view"
+                                                onclick="showSessionDetails('Databases', 1, 'Finished', '16/12/2025', '8:00 pm', 'room 32', 12, 32)">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>ER Diagrams</td>
+                                        <td><span class="status-badge coming-soon">Soon</span></td>
+                                        <td>23/12/2025</td>
+                                        <td>8:00 pm</td>
+                                        <td>room 32</td>
+                                        <td><span class="status-badge need-review">Need Review</span></td>
+                                        <td>-</td>
+                                        <td><button class="btn-action edit"
+                                                onclick="openModal('add-session-modal', true)">Edit</button> <button
+                                                class="btn-action view"
+                                                onclick="showSessionDetails('Databases', 2, 'Coming Soon', '23/12/2025', '8:00 pm', 'room 32', 12, 32)">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Normalization</td>
+                                        <td><span class="status-badge coming-soon">Soon</span></td>
+                                        <td>30/12/2025</td>
+                                        <td>8:00 pm</td>
+                                        <td>room 32</td>
+                                        <td><span class="status-badge to-be-reviewed">To be Reviewed</span></td>
+                                        <td>-</td>
+                                        <td><button class="btn-action edit"
+                                                onclick="openModal('add-session-modal', true)">Edit</button> <button
+                                                class="btn-action view"
+                                                onclick="showSessionDetails('Databases', 3, 'Coming Soon', '30/12/2025', '8:00 pm', 'room 32', 12, 32)">View</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="materials-tab" class="tab-content">
+                            <p>Materials Management Interface</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="session-details" class="page-view">
+                    <div class="header-with-back">
+                        <button class="btn-back" onclick="showView('sessions')">← return to sessions</button>
+                        <button class="btn-edit-session" onclick="openModal('add-session-modal', true)">Edit
+                            Session</button>
+                    </div>
+
+                    <h2 id="session-details-title"></h2>
+                    <div class="course-stats" id="session-stats-info">
+                    </div>
+
+                    <div class="tabs-container">
+                        <div class="tab-header">
+                            <button class="tab-button active"
+                                onclick="changeTab('session-details', 'session-attendance-tab')">Attendance</button>
+                            <button class="tab-button"
+                                onclick="changeTab('session-details', 'session-materials-tab')">Materials</button>
+                        </div>
+
+                        <div id="session-attendance-tab" class="tab-content active">
+                            <div class="alert-box">Attendance records for this session are finalized.</div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Student Name</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1001</td>
+                                        <td>Ahmed Ali</td>
+                                        <td><span class="status-badge finished">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>1002</td>
+                                        <td>Faten Samir</td>
+                                        <td><span class="status-badge to-be-reviewed">Absent</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="session-materials-tab" class="tab-content">
+                            <div class="materials-actions">
+                                <button class="btn-add-materials" onclick="openModal('add-material-modal')">Add
+                                    Materials</button>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>File Name</th>
+                                        <th>File Type</th>
+                                        <th>Upload Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Lecture 4.pdf</td>
+                                        <td>PDF</td>
+                                        <td>20/12/2025</td>
+                                        <td><button class="btn-action view">View</button> <button
+                                                class="btn-action edit"
+                                                onclick="openModal('edit-material-modal')">Edit</button> <button
+                                                class="btn-action delete">Delete</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="sessions" class="page-view">
+                    <div class="header-with-action">
+                        <h2>Sessions</h2>
+                        <button class="btn-edit-session" onclick="openModal('add-session-modal')">Add Session</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" placeholder="Session Title/ Number" class="search-input">
+                        <div class="search-icon">🔍</div>
+                        <select>
+                            <option>All Courses</option>
+                            <option value="Databases">Databases</option>
+                            <option value="Python">Python</option>
+                        </select>
+                        <select>
+                            <option>All Status</option>
+                            <option value="Coming Soon">coming soon</option>
+                            <option value="Finished">finished</option>
+                        </select>
+                        <input type="date">
+                        <select>
+                            <option>Sort By: Date</option>
+                        </select>
+                    </div>
+                    <div class="session-stats">Today's Sessions: 4</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Attendance Status</th>
+                                <th>Attendance Rate</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Introduction</td>
+                                <td>Databases</td>
+                                <td><span class="status-badge finished">Finished</span></td>
+                                <td>16/12/2025</td>
+                                <td>8:00 pm</td>
+                                <td>room 32</td>
+                                <td><span class="status-badge finished">Finished</span></td>
+                                <td>95%</td>
+                                <td><button class="btn-action edit"
+                                        onclick="openModal('add-session-modal', true)">Edit</button> <button
+                                        class="btn-action view"
+                                        onclick="showSessionDetails('Databases', 1, 'Finished', '16/12/2025', '8:00 pm', 'room 32', 12, 32)">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>ER Diagrams</td>
+                                <td>Databases</td>
+                                <td><span class="status-badge coming-soon">Soon</span></td>
+                                <td>23/12/2025</td>
+                                <td>8:00 pm</td>
+                                <td>room 32</td>
+                                <td><span class="status-badge need-review">Need Review</span></td>
+                                <td>-</td>
+                                <td><button class="btn-action edit"
+                                        onclick="openModal('add-session-modal', true)">Edit</button> <button
+                                        class="btn-action view"
+                                        onclick="showSessionDetails('Databases', 2, 'Coming Soon', '23/12/2025', '8:00 pm', 'room 32', 12, 32)">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="attendance" class="page-view">
+                    <h2>Attendance</h2>
+                    <div class="controls-row attendance-filter-card">
+                        <div class="select-group">
+                            <label for="course-select">Course</label>
+                            <select id="course-select" class="styled-select">
+                                <option value="">-- Select Course --</option>
+                                <option value="Python">Python</option>
+                                <option value="Databases">Databases</option>
+                            </select>
+                        </div>
+                        <div class="select-group">
+                            <label for="session-select">Session</label>
+                            <select id="session-select" class="styled-select">
+                                <option value="">-- Select Session --</option>
+                                <option value="Session 1">Session 1 (16/12/2025)</option>
+                                <option value="Session 4">Session 4 (23/12/2025)</option>
+                            </select>
+                        </div>
+                        <div class="select-group">
+                            <label>&nbsp;</label>
+                            <button class="btn-load-data">Load Attendance</button>
+                        </div>
+                    </div>
+
+                    <div class="students-table-container">
+                        <h3>Students List and Attendance Marking</h3>
+                        <p class="attendance-info-note">Course: Databases | Session: Session 1 | Enrolled: 32 Students
+                        </p>
+                        <table class="data-table attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th class="status-col">Present</th>
+                                    <th class="status-col">Absent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1001</td>
+                                    <td>Ahmed Ali</td>
+                                    <td class="status-col"><input type="radio" name="att_1001" value="present" checked>
+                                    </td>
+                                    <td class="status-col"><input type="radio" name="att_1001" value="absent"></td>
+                                </tr>
+                                <tr>
+                                    <td>1002</td>
+                                    <td>Faten Samir</td>
+                                    <td class="status-col"><input type="radio" name="att_1002" value="present"></td>
+                                    <td class="status-col"><input type="radio" name="att_1002" value="absent" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1003</td>
+                                    <td>Khaled Mahmoud</td>
+                                    <td class="status-col"><input type="radio" name="att_1003" value="present" checked>
+                                    </td>
+                                    <td class="status-col"><input type="radio" name="att_1003" value="absent"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="save-button-area">
+                            <button class="btn-save" id="save-attendance-btn" disabled>Save Attendance Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profile" class="page-view">
+                    <h2>My Profile</h2>
+                    <div class="profile-card info-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group"><label>ID</label><input type="text" value="Instructor_Id" readonly>
+                            </div>
+                            <div class="form-group"><label>Full Name</label><input type="text" value="Prof. Ali Saaid">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Email</label><input type="email" value="Instructor@hu.edu.eg"
+                                    readonly></div>
+                            <div class="form-group"><label>Phone Number</label><input type="tel"
+                                    value="+20 109 456 7590"></div>
+                        </div>
+                        <div class="personal-info-actions">
+                            <button class="btn-save">Save Changes</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-card password-section">
+                        <h3>Change Password</h3>
+                        <div class="form-group"><label>Current Password</label><input type="password"></div>
+                        <div class="form-group"><label>New Password</label><input type="password"></div>
+                        <div class="form-group"><label>Password Confirmation</label><input type="password"></div>
+                        <div class="password-actions">
+                            <button class="btn-update-password">Update Password</button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <div id="add-session-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('add-session-modal')">&times;</span>
+            <h3 id="session-modal-title">Add Session</h3>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-course">Course (Only for Add)</label>
+                    <select id="edit-course">
+                        <option>Databases</option>
+                        <option>Python</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-status">Status</label>
+                    <select id="edit-status">
+                        <option>Coming Soon</option>
+                        <option>Finished</option>
+                    </select>
+                </div>
+                <label>Date</label>
+                <div class="form-row date-inputs">
+                    <input type="text" placeholder="DD"><input type="text" placeholder="MM"><input type="text"
+                        placeholder="YYYY">
+                </div>
+                <label>Time</label>
+                <div class="form-row time-inputs">
+                    <input type="text" placeholder="HH"><input type="text" placeholder="mm">
+                    <select>
+                        <option>AM</option>
+                        <option>PM</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal('add-session-modal')">Cancel</button>
+                <button class="btn-save">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-material-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('add-material-modal')">&times;</span>
+            <h3>Add Material</h3>
+            <div class="modal-body">
+                <div class="drag-drop-area">
+                    <div class="upload-icon">↑</div>
+                    Drag file or <a>upload</a>
+                </div>
+                <div class="form-group">
+                    <label for="material-relation">Relation</label>
+                    <select id="material-relation">
+                        <option>Session 1</option>
+                        <option>Session 2</option>
+                        <option>Session 3</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal('add-material-modal')">Cancel</button>
+                <button class="btn-save">Add Materials</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-material-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('edit-material-modal')">&times;</span>
+            <h3>Edit Material</h3>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-material-relation">Relation</label>
+                    <select id="edit-material-relation">
+                        <option>Session 1</option>
+                        <option>Session 2</option>
+                        <option>Session 3</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal('edit-material-modal')">Cancel</button>
+                <button class="btn-save">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

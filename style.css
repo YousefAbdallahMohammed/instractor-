@@ -1,0 +1,393 @@
+/* style.css */
+/* ---------------------------------------------------- */
+/* التنسيقات العامة والتخطيط الأساسي */
+/* ---------------------------------------------------- */
+* { box-sizing: border-box; margin: 0; padding: 0; direction: rtl; font-family: Tahoma, Arial, sans-serif; }
+body { background-color: #f0f2f5; color: #333; }
+.app-container { display: flex; min-height: 100vh; }
+
+/* الشريط الجانبي (Sidebar) */
+.sidebar { width: 250px; background-color: #333d47; color: white; padding: 20px 0; box-shadow: -2px 0 10px rgba(0,0,0,0.1); position: fixed; height: 100%; left: 0; right: auto; }
+.logo-section { display: flex; align-items: center; margin-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 0 20px 20px; }
+.logo { width: 60px; height: 60px; margin-right: 10px; border-radius: 50%; }
+.university-name { font-size: 14px; line-height: 1.4; }
+.nav-menu ul { list-style: none; padding: 0 20px; }
+.nav-menu li a { 
+    display: flex; 
+    align-items: center; 
+    padding: 12px 10px; 
+    color: white; 
+    text-decoration: none; 
+    border-radius: 5px; 
+    transition: background-color 0.3s; 
+    position: relative; 
+    padding-left: 40px;
+    cursor: pointer; 
+}
+.nav-menu li a::before { position: absolute; left: 10px; font-size: 1.2em; font-weight: bold; }
+.nav-menu li[data-view="dashboard"] a::before { content: '🏠'; } 
+.nav-menu li[data-view="courses"] a::before { content: '📚'; } 
+.nav-menu li[data-view="sessions"] a::before { content: '📅'; } 
+.nav-menu li[data-view="attendance"] a::before { content: '✅'; } 
+.nav-menu li[data-view="profile"] a::before { content: '👤'; } 
+.nav-menu li.logout a::before { content: '←'; font-size: 1.5em;}
+.nav-menu li.active a { background-color: #0d47a1; }
+.nav-menu li:not(.active) a:hover { background-color: rgba(255, 255, 255, 0.1); }
+.nav-menu li.logout { margin-top: 50px; }
+
+/* المحتوى الرئيسي وHeader */
+.main-content { margin-left: 250px; margin-right: 0; flex-grow: 1; padding: 0; }
+.top-header { background-color: #0b2f4c; padding: 25px 0px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+.top-header h1 { font-size: 2.5em; color: white; margin: 0; }
+.university-info-header { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+.university-info-header span, 
+.university-info-header div { 
+    font-size: 2em; 
+    font-weight: bold;
+    color: white; 
+    line-height: 1.2;
+}
+
+
+.page-content { padding: 30px; }
+.page-view { display: none; }
+.page-view.active { display: block; }
+h2 { color: #0b2f4c; margin-bottom: 40px; font-size: 1.8em; }
+
+/* الأزرار والشارات المشتركة */
+.btn-details { background-color: #f7a000; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background-color 0.3s; }
+.btn-details:hover { background-color: #e09000; }
+.btn-save { background-color: #0b2f4c; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background-color 0.3s; }
+.btn-save:hover:not([disabled]) { background-color: #083881; }
+
+.btn-save[disabled] {
+    background-color: #ccc !important; /* لضمان التغلب على التنسيق العادي */
+    cursor: not-allowed; 
+    color: #888;
+    box-shadow: none;
+}
+
+
+.btn-cancel { background-color: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-left: 10px; }
+.badge { padding: 3px 8px; border-radius: 12px; font-weight: bold; font-size: 0.8em; }
+.badge.active { background-color: #d4edda; color: #155724; }
+.badge.coming-soon { background-color: #fff3cd; color: #856404; }
+.status-badge { padding: 5px 10px; border-radius: 4px; font-size: 0.85em; font-weight: bold; display: inline-block; }
+.status-badge.finished { background-color: #d4edda; color: #155724; }
+.status-badge.coming-soon, .status-badge.soon { background-color: #fff3cd; color: #856404; }
+.status-badge.need-review { background-color: #cce5ff; color: #004085; }
+.status-badge.to-be-reviewed { background-color: #f8d7da; color: #721c24; }
+
+/* Dashboard CSS */
+.quick-summary { display: flex; gap: 20px; margin-bottom: 30px; }
+.summary-card { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); flex: 1; text-align: center; }
+.summary-card h3 { color: #6c757d; margin-bottom: 10px; font-size: 1em; }
+.summary-card .count { font-size: 2.5em; font-weight: bold; color: #0b2f4c; }
+.today-sessions { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.today-sessions h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 15px; font-size: 1.5em; }
+.session-item { padding: 15px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.session-item:last-child { border-bottom: none; }
+.session-item h3 { font-size: 1.1em; color: #0b2f4c; margin-bottom: 5px; }
+.session-item p { font-size: 0.9em; color: #6c757d; }
+
+/* My Courses & General Cards */
+.filter-bar { display: flex; gap: 10px; margin-bottom: 30px; background-color: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.filter-bar input, .filter-bar select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+.filter-bar .search-btn { padding: 8px 12px; background: #0d47a1; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.course-card { background-color: white; padding: 15px 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+.course-info h3 { color: #0b2f4c; margin-bottom: 5px; }
+
+/* ---------------------------------------------------- */
+/* تنسيقات العرض الفرعي (Course Details / Session Details) */
+/* ---------------------------------------------------- */
+.header-with-back { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 20px; 
+}
+.btn-back { 
+    background: white; 
+    border: 1px solid #ccc; 
+    color: #555; 
+    padding: 8px 15px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    transition: background-color 0.3s; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.btn-back:hover { background-color: #eee; }
+
+/* تنسيق رأس Sessions ليتوازى مع زر الإضافة */
+.header-with-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px; 
+}
+.header-with-action h2 { margin-bottom: 0; } 
+
+/* زر الإضافة/التعديل (Add Session/Edit Session) */
+.btn-edit-session { 
+    background: #0b2f4c; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.btn-edit-session:hover { background-color: #0d47a1; }
+
+/* إحصائيات الكورس/الجلسة */
+.course-stats { 
+    background-color: white; 
+    padding: 15px; 
+    border-radius: 8px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 1em;
+}
+.completed-info {
+    font-weight: bold;
+    color: #0b2f4c;
+    margin-bottom: 10px;
+    text-align: right;
+}
+
+/* التبويبات (Tabs) */
+.tabs-container { 
+    margin-top: 20px; 
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.tab-header { 
+    display: flex; 
+    border-bottom: 2px solid #eee; 
+    margin-bottom: 30px; 
+}
+.tab-button {
+    background: transparent;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    cursor: pointer;
+    color: #6c757d;
+    transition: color 0.3s, border-bottom 0.3s;
+    margin-left: 10px;
+}
+.tab-button.active {
+    color: #0b2f4c;
+    border-bottom: 3px solid #0b2f4c;
+    font-weight: bold;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.materials-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+.btn-add-materials { background: #0b2f4c; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.alert-box {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    border: 1px solid #ffeeba;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* تنسيقات الجداول المشتركة */
+.data-table { width: 100%; border-collapse: collapse; background-color: white; margin-top: 15px; }
+.data-table th, .data-table td { padding: 12px 10px; text-align: right; border-bottom: 1px solid #eee; }
+.data-table th { background-color: #f8f9fa; color: #495057; font-weight: bold; }
+.btn-action { background: #0d47a1; color: white; border: none; padding: 5px 10px; border-radius: 3px; margin-left: 5px; cursor: pointer; font-size: 0.85em; }
+.btn-action.edit { background: #ffc107; color: #333; }
+.btn-action.view { background: #0d47a1; color: white; }
+.btn-action.delete { background: #dc3545; color: white; }
+
+
+/* ---------------------------------------------------- */
+/* Attendance CSS (تنسيقات الحضور) */
+/* ---------------------------------------------------- */
+.attendance-filter-card {
+    background-color: white; 
+    padding: 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    align-items: flex-end;
+}
+.select-group { display: flex; flex-direction: column; min-width: 200px; }
+.select-group label { font-weight: bold; color: #6c757d; margin-bottom: 5px; }
+.styled-select, .attendance-filter-card .btn-load-data { 
+    padding: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    font-size: 1em; 
+    width: 100%;
+}
+.attendance-filter-card .btn-load-data {
+    background-color: #0b2f4c;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    height: 40px; 
+}
+
+.students-table-container { 
+    background-color: white; 
+    padding: 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+}
+.students-table-container h3 { font-size: 1.5em; color: #0b2f4c; margin-bottom: 10px; }
+.attendance-info-note { color: #6c757d; margin-bottom: 20px; font-style: italic; }
+
+.attendance-table th, .attendance-table td { text-align: center !important; }
+.attendance-table th:nth-child(2), .attendance-table td:nth-child(2) { text-align: right !important; }
+.attendance-table .status-col { width: 100px; }
+.attendance-table input[type="radio"] { 
+    transform: scale(1.3); 
+    accent-color: #0d47a1; 
+    cursor: pointer;
+}
+.save-button-area { display: flex; justify-content: flex-end; margin-top: 20px; }
+
+
+/* ---------------------------------------------------- */
+/* My Profile CSS (تنسيقات الملف الشخصي) */
+/* ---------------------------------------------------- */
+.profile-card { 
+    background-color: white; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+    max-width: 900px; 
+    margin-bottom: 30px;
+}
+.profile-card h3 { 
+    color: #0b2f4c; 
+    margin-bottom: 20px; 
+    padding-bottom: 10px; 
+    border-bottom: 2px solid #eee;
+    font-size: 1.4em;
+}
+
+.form-row { display: flex; gap: 20px; margin-bottom: 15px; }
+.form-group { flex: 1; display: flex; flex-direction: column; }
+.form-group label { font-weight: bold; color: #6c757d; margin-bottom: 5px; }
+.form-group input { 
+    padding: 10px 12px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    font-size: 1em; 
+    background-color: #fafafa;
+}
+.form-group input[readonly] { 
+    background-color: #eee; 
+    color: #555; 
+}
+
+.personal-info-actions, .password-actions { text-align: left; margin-top: 20px; }
+
+.btn-update-password { 
+    background-color: #0b2f4c; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-weight: bold; 
+}
+
+
+/* ---------------------------------------------------- */
+/* تنسيقات النوافذ المنبثقة (Modals) */
+/* ---------------------------------------------------- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5); 
+}
+.modal.active { display: block; }
+
+#add-session-modal .modal-content { max-width: 500px; } /* ليتسع لحقل الكورس */
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+}
+.modal-content h3 {
+    color: #0b2f4c;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close-button:hover, .close-button:focus { color: black; text-decoration: none; }
+
+.modal-body .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+.modal-body label { font-weight: bold; color: #6c757d; margin-bottom: 5px; display: block; }
+.modal-body input, .modal-body select { padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; width: 100%; }
+
+/* تنسيق Date/Time في Modal */
+.modal-body .date-inputs input { width: calc(33.333% - 7px); display: inline-block; margin-left: 5px; }
+.modal-body .time-inputs input, .modal-body .time-inputs select { width: calc(33.333% - 7px); display: inline-block; margin-left: 5px; }
+.modal-body .form-row { display: flex; gap: 10px; margin-bottom: 15px; }
+
+/* تنسيق منطقة السحب والإفلات (Add Material) */
+.drag-drop-area {
+    border: 2px dashed #ccc;
+    background-color: #f8f8f8;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    color: #6c757d;
+    font-size: 1.1em;
+}
+.drag-drop-area .upload-icon {
+    font-size: 3em;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+.drag-drop-area a { color: #0b2f4c; text-decoration: none; cursor: pointer; font-weight: bold; }
+
+/* Footer الأزرار في Modal */
+.modal-footer { display: flex; justify-content: flex-end; margin-top: 20px; }
